@@ -1,0 +1,42 @@
+.game-room { padding: clamp(.9rem, 2.5vw, 1.45rem); display: grid; gap: 1rem; }
+.game-header { display: flex; align-items: center; gap: .7rem; }
+.game-header .feature-icon { width: 44px; height: 44px; background: #4c3554; }
+.game-header p { color: var(--muted); font-size: .85rem; }
+.game-options { display: grid; gap: .65rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.game-option { display: grid; text-align: left; gap: .67rem; padding: .85rem; border-radius: .8rem; border: 1px solid var(--border); color: var(--text); background: #292338; min-height: 134px; transition: background .15s, border-color .15s; }
+.game-option:hover { border-color: var(--accent); background: #352a42; }
+.game-option small { display: block; line-height: 1.35; margin-top: .27rem; }
+.game-illustration { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: .7rem; }
+.violet .game-illustration { color: #d5bafa; background: #4c3667; }
+.peach .game-illustration { color: #ffcab3; background: #553945; }
+.mint .game-illustration { color: #a8e1cb; background: #30494d; }
+.game-seats { display: flex; gap: .85rem; flex-wrap: wrap; font-size: .85rem; }
+.game-seats span { display: inline-flex; align-items: center; gap: .38rem; }
+.game-seats i { width: 11px; height: 11px; border-radius: 100%; }
+.first-mark, .four-board .mark-1 { background: #f4bcaa; }
+.second-mark, .four-board .mark-2 { background: #b498e9; }
+.game-board { width: min(100%, 28rem); margin-inline: auto; }
+.tic-board { max-width: 19rem; }
+.game-grid, .drop-targets { display: grid; gap: clamp(.22rem, 1vw, .5rem); }
+.game-grid { background: #352a4b; border: 1px solid #5b4973; padding: .6rem; border-radius: .85rem; }
+.tic-board .game-grid { grid-template-columns: repeat(3, 1fr); }
+.four-board .game-grid, .drop-targets { grid-template-columns: repeat(7, 1fr); }
+.drop-targets { padding: 0 .6rem .35rem; }
+.drop-target { min-height: 32px; border-radius: .48rem; background: #302640; color: var(--accent); }
+.drop-target:hover:not(:disabled), .tic-board .game-cell:hover:not(:disabled) { background: #57416b; }
+.game-cell { aspect-ratio: 1; display: grid; place-items: center; font-size: clamp(1.2rem, 5vw, 2.55rem); line-height: 1; opacity: 1 !important; background: #1a1629; border: 1px solid #4e4062; border-radius: .47rem; }
+button.game-cell:disabled, .game-choice:disabled { cursor: default; }
+.four-board .game-cell { border-radius: 50%; box-shadow: inset 0 2px 5px #17132055; }
+.tic-board .mark-1 { color: #ffc7b3; }
+.tic-board .mark-2 { color: #cfb9fa; }
+.icebreaker { display: grid; gap: .85rem; padding: 1rem; background: linear-gradient(135deg, #39264a, #29263d); border: 1px solid #5d4777; border-radius: .9rem; }
+.icebreaker h3 { font-family: Georgia, serif; font-size: clamp(1.2rem, 3vw, 1.7rem); line-height: 1.2; }
+.choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .55rem; }
+.game-choice { text-align: left; min-height: 4rem; padding: .65rem; border-radius: .55rem; background: #251d37; border: 1px solid #69537c; }
+.game-choice[aria-pressed=true] { border-color: #f6bdad; background: #4e314e; }
+.game-choice:disabled { opacity: .88; }
+.game-choice small { display: block; }
+@media (max-width: 560px) {
+  .game-options { grid-template-columns: 1fr; }
+  .game-option { min-height: 0; grid-template-columns: auto 1fr; align-items: center; }
+}

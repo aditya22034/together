@@ -1,0 +1,96 @@
+import { expect, test, type Page } from '@playwright/test'
+import { randomUUID } from 'node:crypto'
+
+async function register(page: Page, name: string) {
+  await page.goto('/register')
+  await page.getByLabel('Display name').fill(name)
+  await page.getByLabel('Email').fill(randomUUID() + '@example.test')
+  await page.getByLabel('Password').fill('only-a-browser-test-password')
+  await page.getByLabel('Date of birth').fill('1991-04-11')
+  await page.getByRole('button', { name: 'Create account' }).click()
+  await expect(page).toHaveURL(/\/rooms$/)
+  await page.getByRole('link', { name: 'Meet people' }).click()
+}
+
+test('discover, connect, play three shared games and block from a hangout', async ({ browser, baseURL }) => {
+  const first = await browser.newContext({ baseURL })
+  const second = await browser.newContext({ baseURL })
+  const a = await first.newPage()
+  const b = await second.newPage()
+  const hostName = 'Game host ' + randomUUID().slice(0, 6)
+  try {
+    await register(a, hostName)
+    await a.getByLabel('Show my profile in search').check()
+    await expect(a.getByLabel('Show my profile in search')).toBeChecked()
+    await register(b, 'Game guest')
+    await b.getByLabel('Search by name or interest').fill(hostName)
+    await b.getByRole('button', { name: 'Search', exact: true }).click()
+    const card = b.getByRole('article').filter({ hasText: hostName })
+    await card.getByRole('button', { name: 'Connect', exact: true }).click()
+    await expect(card.getByText('Request sent')).toBeVisible()
+    await a.reload()
+    await a.getByRole('button', { name: /Connections/ }).click()
+    await a.getByRole('button', { name: 'Accept', exact: true }).click()
+    await a.getByRole('button', { name: 'Open hangout' }).click()
+    await expect(a.getByRole('heading', { name: 'Friends hangout' })).toBeVisible()
+    await b.getByRole('link', { name: 'Rooms', exact: true }).click()
+    await b.getByRole('link', { name: /Friends hangout/ }).click()
+
+    await a.getByRole('button', { name: /Four in a Row/ }).click()
+    await b.getByRole('button', { name: 'Join game' }).click()
+    await a.getByRole('button', { name: 'Drop in column 1' }).click()
+    await expect(b.getByRole('img', { name: 'Row 6, column 1: peach' })).toBeVisible()
+    await b.getByRole('button', { name: 'Back to games' }).click()
+
+    await a.getByRole('button', { name: /Tic-Tac-Toe/ }).click()
+    await b.getByRole('button', { name: 'Join game' }).click()
+    await a.getByRole('button', { name: 'Row 1, column 1: empty' }).click()
+    await expect(b.getByRole('button', { name: 'Row 1, column 1: X' })).toBeVisible()
+    await b.reload()
+    await expect(b.getByRole('button', { name: 'Row 1, column 1: X' })).toBeVisible()
+    await b.getByRole('button', { name: 'Back to games' }).click()
+
+    await a.getByRole('button', { name: /Pick a Side/ }).click()
+    await b.getByRole('button', { name: 'Join game' }).click()
+    await a.getByRole('button', { name: 'A hill town in the clouds' }).click()
+    await expect(b.getByText('The other player has chosen. Your turn.')).toBeVisible()
+    await b.getByRole('button', { name: 'A city that never sleeps' }).click()
+    await expect(a.getByText('Different picks. Tell each other why.')).toBeVisible()
+    await a.getByRole('button', { name: 'Next card' }).click()
+    await expect(b.getByRole('heading', { name: 'Pick a tiny superpower for the next week.' })).toBeVisible()
+    await b.getByRole('button', { name: 'Block ' + hostName }).click()
+    await b.getByRole('button', { name: 'Confirm block' }).click()
+    await expect(b).toHaveURL(/\/rooms$/)
+    await expect(a.getByRole('alert')).toContainText('Room unavailable')
+  } finally {
+    await first.close()
+    await second.close()
+  }
+})
+
+test('strangers can find a shared Quick Play room and play without media', async ({ browser, baseURL }) => {
+  const first = await browser.newContext({ baseURL })
+  const second = await browser.newContext({ baseURL })
+  const a = await first.newPage()
+  const b = await second.newPage()
+  try {
+    await register(a, 'Quick player one')
+    await register(b, 'Quick player two')
+    await a.getByRole('button', { name: 'Find a player' }).click()
+    await expect(a.getByText('Looking for a player…')).toBeVisible()
+    await b.getByRole('button', { name: 'Find a player' }).click()
+    await expect(a.getByRole('heading', { name: 'Quick play', exact: true })).toBeVisible()
+    await expect(b.getByRole('heading', { name: 'Quick play', exact: true })).toBeVisible()
+    expect(a.url()).toBe(b.url())
+    await expect(a.getByRole('button', { name: 'Join video' })).toHaveCount(0)
+    await b.getByRole('button', { name: /Tic-Tac-Toe/ }).click()
+    await a.getByRole('button', { name: 'Join game' }).click()
+    await b.getByRole('button', { name: 'Row 1, column 1: empty' }).click()
+    await expect(a.getByRole('button', { name: 'Row 1, column 1: X' })).toBeVisible()
+    await a.getByRole('button', { name: 'Leave room' }).click()
+    await expect(b.getByRole('alert')).toContainText('Room unavailable')
+  } finally {
+    await first.close()
+    await second.close()
+  }
+})

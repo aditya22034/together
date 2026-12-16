@@ -1,0 +1,21 @@
+diff --git a/frontend/src/features/rooms/RoomPage.tsx b/frontend/src/features/rooms/RoomPage.tsx
+index 3fb0777..e7cde47 100644
+--- a/frontend/src/features/rooms/RoomPage.tsx
++++ b/frontend/src/features/rooms/RoomPage.tsx
+@@ -8,6 +8,7 @@ import { CallPanel } from '../call/CallPanel'
+ import { useCall } from '../call/useCall'
+ import { SafetyActions } from '../moderation/SafetyActions'
+ import { GameRoom } from '../games/GameRoom'
++import { DrawGuess } from '../draw/DrawGuess'
+ import { WatchPanel } from '../watch/WatchPanel'
+ import { ChatPanel } from './ChatPanel'
+ import type { History, Message, RoomDetail, RoomEvent, Watch } from './types'
+@@ -155,6 +156,8 @@ function ActiveRoom({ id }: { id: string }) {
+       <div className="activity-column">
+         <GameRoom roomId={id} userId={user.id} refresh={gameSignal}
+                   memberNames={Object.fromEntries(detail.members.map((member) => [member.id, member.name]))} />
++        <DrawGuess roomId={id} userId={user.id} refresh={gameSignal}
++                   memberNames={Object.fromEntries(detail.members.map((member) => [member.id, member.name]))} />
+         {!quickPlay && <>
+           <WatchPanel watch={detail.watch} owner={owner} onUpdate={updateWatch} />
+           <CallPanel call={call} online={Boolean(peerId)} />

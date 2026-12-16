@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: together-staging
+    runtime: docker
+    autoDeployTrigger: checksPass
+    plan: free
+    region: singapore
+    healthCheckPath: /actuator/health/readiness
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: APP_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: REGISTRATION_CODE
+        sync: false

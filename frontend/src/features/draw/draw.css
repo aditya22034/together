@@ -1,0 +1,14 @@
+.draw-start { justify-self: start; }
+.draw-details { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.draw-details span {
+  padding: .35rem .6rem;
+  background: #2c233c;
+  border: 1px solid #584866;
+  border-radius: .5rem;
+  font-size: .87rem;
+}
+.draw-details [role="timer"] { min-width: 3rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.draw-word { padding: .57rem .8rem; background: #392b42; border-radius: .55rem; }
+.drawing-tools { display: grid; gap: .5rem; justify-items: start; }
+.drawing-canvas { display: block; width: 100%; height: auto; border-radius: .75rem; background: #fffaf2; }
+.drawing-enabled { touch-action: none; cursor: crosshair; }
