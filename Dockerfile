@@ -8,6 +8,24 @@ RUN npm run build
 FROM maven:3.9-eclipse-temurin-21 AS api
 WORKDIR /app
 COPY backend/pom.xml .
+WORKDIR /app
+COPY backend/pom.xml .
+
+RUN mkdir -p /root/.m2 && cat > /root/.m2/settings.xml <<'EOF'
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
+    <mirrors>
+        <mirror>
+            <id>google-maven-central</id>
+            <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+            <mirrorOf>central</mirrorOf>
+        </mirror>
+    </mirrors>
+</settings>
+EOF
+
+RUN mvn -B -ntp dependency:go-offline
 RUN mvn -B -ntp dependency:go-offline
 COPY backend/src ./src
 COPY --from=web /app/dist/ ./src/main/resources/static/
