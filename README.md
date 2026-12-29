@@ -1,6 +1,14 @@
 # Together
 
-Together is an adults-only social web application. Play Four in a Row, Tic-Tac-Toe and Pick a Side in private rooms or find a new opponent in Quick Play. The public launch scope and acceptance criteria are in [PROJECT_BLUEPRINT.md](PROJECT_BLUEPRINT.md).
+**[Try Together live](https://together-staging.onrender.com)**
+
+Together is a web app for adults 18 and older to hang out with a partner or friend, even when they’re in different places. Create a private room and share the invite to get started.
+
+- **Play together** in Four in a Row, Tic-Tac-Toe, and Pick a Side, or find an opponent in Quick Play.
+- **Chat or start a video call** in a private room.
+- **Watch YouTube together** with synchronized playback.
+
+The public launch scope and acceptance criteria are in [PROJECT_BLUEPRINT.md](PROJECT_BLUEPRINT.md).
 
 ## Upgrade if you already ran Together
 
